@@ -1,0 +1,24 @@
+[project]
+name = "orchestrator-core"
+version = "0.2.0"
+description = "Async Orchestrator for VLMHyperBench Execution Plane"
+authors = [
+    { name = "Anton Shiryaev", email = "med_phisiker@mail.ru" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aiodocker>=0.23.0",
+    "pydantic>=2.0.0",
+]
+
+[build-system]
+requires = ["uv-build>=0.9.26"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
