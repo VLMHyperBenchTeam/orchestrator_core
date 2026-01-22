@@ -107,9 +107,12 @@ class AsyncBenchmarkOrchestrator:
             env["NVIDIA_VISIBLE_DEVICES"] = str(gpu_id)
             env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
 
-        # Упрощенная логика формирования команды
-        # В реальности здесь должен быть вызов DependencyInjector
-        command = ["python", "-u", "/workspace/run.py"] # placeholder
+        # Формируем команду для запуска бенчмарка (v0.2.0)
+        # Мы используем запуск модуля через -m для корректного разрешения импортов
+        command = ["python", "-u", "-m", "vlmhyperbench.system_dirs.bench_stages.run_vlm"]
+        
+        # Передаем имя запуска для RegistryManager внутри контейнера
+        env["RUN_NAME"] = getattr(cfg, "name", "default_run")
 
         container_config = {
             "Image": image,
